@@ -1,0 +1,9 @@
+# .gitignore
+__pycache__/
+*.py[cs]
+.env
+.venv
+node_modules/
+dist/
+build/
+.DS_Store
