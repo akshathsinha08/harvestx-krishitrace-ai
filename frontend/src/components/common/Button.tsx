@@ -1,5 +1,5 @@
 import React from 'react';
-import { clsMergedValues } from './utils'; // Wait, I don't have a clsMergedValues. I'll just use template literals.
+import { cn } from './utils';
 
 type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -8,6 +8,7 @@ type ButtonProps = {
   onClick?: () => void;
   disabled?: boolean;
   className?: string;
+  type?: 'button' | 'submit' | 'reset';
 };
 
 const Button = ({
@@ -17,12 +18,13 @@ const Button = ({
   onClick,
   disabled,
   className = '',
+  type = 'button',
 }: ButtonProps) => {
   const variants = {
-    primary: 'bg-primary text-white hover:bg-primary-dark',
-    secondary: 'bg-secondary text-white hover:bg-secondary-dark',
-    ghost: 'bg-transparent hover:bg-slate-100 text-slate-800',
-    danger: 'bg-red-600 text-white hover:bg-red-700',
+    primary: 'bg-primary text-white hover:bg-primary-dark focus:ring-2 focus:ring-secondary focus:ring-offset-2',
+    secondary: 'bg-secondary text-white hover:bg-secondary-dark focus:ring-2 focus:ring-secondary focus:ring-offset-2',
+    ghost: 'bg-transparent hover:bg-slate-100 text-slate-800 focus:ring-2 focus:ring-secondary focus:ring-offset-2',
+    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-2',
   };
 
   const sizes = {
@@ -31,13 +33,15 @@ const Button = ({
     lg: 'px-6 py-3 text-lg',
   };
 
-  const baseClasses = 'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2';
+  const baseClasses =
+    'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none';
 
   return (
     <button
+      type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`}
+      className={cn(baseClasses, variants[variant], sizes[size], className)}
     >
       {children}
     </button>

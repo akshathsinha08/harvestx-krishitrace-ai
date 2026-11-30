@@ -2,23 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --color-primary: 27 67 50; /* Forest Green */
-  --color-primary-light: 45 106 79;
-  --color-primary-dark: 8 28 21;
-  
-  --color-secondary: 64 145 108; /* Leaf Green */
-  --color-secondary-light: 82 183 134;
-  --color-secondary-dark: 45 106 79;
-
-  --color-background-cream: 245 245 220;
-  --color-background-white: 255 255 255;
-  
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
-}
-
 @layer base {
   body {
     @apply bg-background-cream text-slate-900;

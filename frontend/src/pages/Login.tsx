@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
-import { Card } from './ui/card';
+import { Card } from '../components/ui/card';
+import { Input, Button } from '../components/common';
 
 export default function Login() {
+  const { t } = useTranslation('common');
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState<'ADMIN' | 'OFFICER' | 'FARMER' | 'EXPORTER'>('FARMER');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -14,43 +18,66 @@ export default function Login() {
         id: '1',
         email,
         name: 'Demo User',
-        role: 'FARMER'
+        role,
       });
     }
   };
 
+  const handleRoleChange = (newRole: 'ADMIN' | 'OFFICER' | 'FARMER' | 'EXPORTER') => {
+    setRole(newRole);
+  };
+
+  const roles = [
+    { value: 'FARMER', label: 'Farmer' },
+    { value: 'OFFICER', label: 'Officer' },
+    { value: 'ADMIN', label: 'Administrator' },
+    { value: 'EXPORTER', label: 'Exporter' },
+  ];
+
   return (
     <div className="min-h-screen bg-background-cream flex items-center justify-center p-4">
-      <Card className="max-w-md w-full p-0">
+      <Card className="max-w-md w-full">
         <div className="p-8">
-          <h1 className="text-2xl font-bold text-center mb-8">Login</h1>
+          <h1 className="text-2xl font-bold text-center mb-8 text-slate-900">{t('login')}</h1>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium">Email</label>
-              <input
-                type="email"
-                className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-secondary"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+            <Input
+              label={t('email')}
+              type="email"
+              placeholder="enter@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <Input
+              label={t('password')}
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-slate-700">{t('role')}</label>
+              <div className="grid grid-cols-2 gap-2">
+                {roles.map((r) => (
+                  <button
+                    key={r.value}
+                    type="button"
+                    onClick={() => handleRoleChange(r.value as any)}
+                    className={`p-2 text-sm rounded-lg border transition-all ${
+                      role === r.value
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-white border-slate-300 hover:bg-slate-50'
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium">Password</label>
-              <input
-                type="password"
-                className="w-full p-2 border rounded-lg focus:ring-2 focus:ring-secondary"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors"
-            >
-              Sign In
-            </button>
+            <Button type="submit" variant="primary" className="w-full">
+              {t('login')}
+            </Button>
           </form>
         </div>
       </Card>
