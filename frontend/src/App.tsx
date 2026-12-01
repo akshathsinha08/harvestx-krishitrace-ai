@@ -6,35 +6,19 @@ import Unauthorized from './pages/Unauthorized';
 import NotFound from './pages/NotFound';
 import Verify from './pages/Verify';
 import ProtectedRoute from './routes/ProtectedRoute';
-
-// Dashboard content components
-const AdminDashboard = () => (
-  <div className="space-y-6">
-    <h1 className="text-2xl font-bold text-slate-900">Admin Dashboard</h1>
-    <p className="text-slate-600">Welcome to the Admin Panel. Manage users, farms, and view system reports.</p>
-  </div>
-);
-
-const FarmerDashboard = () => (
-  <div className="space-y-6">
-    <h1 className="text-2xl font-bold text-slate-900">Farmer Dashboard</h1>
-    <p className="text-slate-600">Manage your farms, crops, and pesticide applications.</p>
-  </div>
-);
-
-const OfficerDashboard = () => (
-  <div className="space-y-6">
-    <h1 className="text-2xl font-bold text-slate-900">Officer Dashboard</h1>
-    <p className="text-slate-600">Review applications, verify farms, and monitor compliance.</p>
-  </div>
-);
-
-const ExporterDashboard = () => (
-  <div className="space-y-6">
-    <h1 className="text-2xl font-bold text-slate-900">Exporter Dashboard</h1>
-    <p className="text-slate-600">Verify batches and download traceability reports.</p>
-  </div>
-);
+import AdminDashboard from './pages/admin/Dashboard';
+import FarmerDashboard from './pages/farmer/Dashboard';
+import OfficerDashboard from './pages/officer/Dashboard';
+import FarmerFarms from './pages/farmer/Farms';
+import FarmerCrops from './pages/farmer/Crops';
+import FarmerApplications from './pages/farmer/Applications';
+import FarmerHarvest from './pages/farmer/Harvest';
+import FarmerBatches from './pages/farmer/Batches';
+import OfficerFarmers from './pages/officer/Farmers';
+import OfficerApplications from './pages/officer/Applications';
+import OfficerHarvest from './pages/officer/Harvest';
+import OfficerBatches from './pages/officer/Batches';
+import ExporterDashboard from './pages/exporter/Dashboard';
 
 function App() {
   return (
@@ -62,9 +46,9 @@ function App() {
             }
           >
             <Route index element={<AdminDashboard />} />
-            <Route path="farmers" element={<div className="p-8">Admin Farmers Management</div>} />
-            <Route path="officers" element={<div className="p-8">Admin Officers Management</div>} />
-            <Route path="reports" element={<div className="p-8">Reports Dashboard</div>} />
+            <Route path="farmers" element={<div className="p-8"><h2>Admin Farmers Management</h2></div>} />
+            <Route path="officers" element={<div className="p-8"><h2>Admin Officers Management</h2></div>} />
+            <Route path="reports" element={<div className="p-8"><h2>Reports Dashboard</h2></div>} />
           </Route>
 
           {/* Officer Routes */}
@@ -77,7 +61,10 @@ function App() {
             }
           >
             <Route index element={<OfficerDashboard />} />
-            <Route path="farmers" element={<div className="p-8">Officer Farmers Verification</div>} />
+            <Route path="farmers" element={<OfficerFarmers />} />
+            <Route path="applications" element={<OfficerApplications />} />
+            <Route path="harvest" element={<OfficerHarvest />} />
+            <Route path="batches" element={<OfficerBatches />} />
           </Route>
 
           {/* Farmer Routes */}
@@ -90,11 +77,11 @@ function App() {
             }
           >
             <Route index element={<FarmerDashboard />} />
-            <Route path="farms" element={<div className="p-8">Farmer Farms</div>} />
-            <Route path="crops" element={<div className="p-8">Farmer Crops</div>} />
-            <Route path="applications" element={<div className="p-8">Pesticide Applications</div>} />
-            <Route path="harvest" element={<div className="p-8">Harvest Eligibility Checker</div>} />
-            <Route path="batches" element={<div className="p-8">My Batches</div>} />
+            <Route path="farms" element={<FarmerFarms />} />
+            <Route path="crops" element={<FarmerCrops />} />
+            <Route path="applications" element={<FarmerApplications />} />
+            <Route path="harvest" element={<FarmerHarvest />} />
+            <Route path="batches" element={<FarmerBatches />} />
           </Route>
 
           {/* Exporter Routes */}
@@ -125,7 +112,7 @@ function App() {
             }
           />
 
-          {/* Default Dashboard Route */}
+          {/* Default Dashboard Route - redirects to role-specific dashboard */}
           <Route
             path="/dashboard"
             element={
