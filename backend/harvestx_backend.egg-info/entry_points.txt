@@ -1,0 +1,2 @@
+[console_scripts]
+harvestx = uvicorn.main:main

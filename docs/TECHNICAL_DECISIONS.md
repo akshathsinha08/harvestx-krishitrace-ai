@@ -51,3 +51,78 @@ This document records the key architectural and technology choices made for the 
 ## 6. PWA & Offline Strategy
 - **Technology**: Service Workers and IndexedDB.
 - **Strategy**: "Offline-ready" registration. Farmers can enter data in low-connectivity areas; the PWA will sync pending records when a connection is re-established.
+
+## 7. Phase 7 Technical Decisions
+
+### 7.1 Database Driver Selection
+
+**Decision**: Use `psycopg[pool]` (PostgreSQL Driver v3) with SQLAlchemy 2.x async engine.
+
+**Rationale**:
+- `psycopg[pool]` provides native async support with async/await syntax
+- QueuePool is the default and optimal for async FastAPI workloads
+- Better connection management vs psycopg2
+- Supports connection recycling and pre-ping for stale connection detection
+
+**Configuration**:
+```python
+poolclass=QueuePool,
+pool_size=5,
+max_overflow=10,
+pool_timeout=30,
+pool_recycle=1800,
+pool_pre_ping=True
+```
+
+### 7.2 Python Version Compatibility
+
+**Decision**: Use Python 3.12 in virtual environment due to driver compatibility.
+
+**Rationale**:
+- Python 3.16 alpha was causing pydantic-core compilation issues
+- psycopg-binary requires libpq which wasn't available in Python 3.16 dev
+- Python 3.12 provides stable async support and driver compatibility
+- Production deployment on Render will use Python 3.12
+
+### 7.3 Configuration Management
+
+**Decision**: Pydantic Settings with lazy-loaded global instance.
+
+**Rationale**:
+- Centralized configuration via `.env` file
+- Type-safe environment variable parsing
+- Lazy loading prevents unnecessary instantiation
+- Supports production and development environment separation
+
+### 7.4 Health Endpoint Design
+
+**Decision**: Multiple health endpoints at different levels:
+- `/health` - Application-level health
+- `/api/v1/health` - API-level health
+- `/api/v1/health/db` - Database connectivity check
+
+**Rationale**:
+- Kubernetes-style health checks for orchestration
+- Allows monitoring of specific dependencies
+- Database check uses lightweight `SELECT 1` query
+- Non-invasive connection verification
+
+### 7.5 Lifespan Management
+
+**Decision**: Single async context manager for startup/shutdown lifecycle.
+
+**Rationale**:
+- Consolidated engine initialization in one place
+- Proper cleanup of database connections
+- FastAPI native lifespan support
+- Prevents duplicate startup events
+
+### 7.6 Alembic Async Support
+
+**Decision**: Alembic configured for async SQLAlchemy migrations.
+
+**Rationale**:
+- Async migrations match the async engine
+- Environment URL dynamically loaded from settings
+- Ready for future schema migrations without modification
+- Standard migration workflow maintained

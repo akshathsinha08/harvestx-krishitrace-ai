@@ -1,0 +1,1 @@
+"""KrishiTrace AI Backend Application Package."""

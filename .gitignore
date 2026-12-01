@@ -7,3 +7,8 @@ node_modules/
 dist/
 build/
 .DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

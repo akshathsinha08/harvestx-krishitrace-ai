@@ -1,0 +1,1 @@
+"""AI Gateway package - Backend-only LLM integration for agricultural assistance."""
